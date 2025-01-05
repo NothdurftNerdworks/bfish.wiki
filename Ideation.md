@@ -1,19 +1,19 @@
-The Gap:
+## The Gap:
 I speak and develop using English. In previous projects I've needed to deploy programs to regions where English was not the primary language. I needed, but did not have, a simple tool to aid in internationalization/localization for text output, GUI labels, etc.
 
-The Goal:
+## The Goal:
 I want a self-contained Matlab class that will replace pre-defined strings from the development language with appropriate strings from other languages as defined by an external library. 
 
 To the operator this may appear as translation - but in fact it is simply a lookup table. There is no expectation that this project will tackle the complexities of actual language translation. Actual translation requires significant context for choosing the appropriate words to match intent between languages - it is expected that the developer (perhaps with assistance) will tackle the actual translation task through other means.
 
-Implementation Plans:
+## Implementation Plans:
 The pre-defined library should be accessible to facilitate the addition of new languages or to modify choices as appropriate for the locale.  The assumption is that co-developers familiar with the locale may be tasked with translating after an application is deployed and wish to modify the translations independently of the main program. 
 
 Several options are possible for the library format, among them: CSV text file, JSON text file, Excel Notebook, SQL database (likely MYSQL for simplicity).
-	• CSV is quite rudimentary but is easy to edit in text programs or in Excel
-	• JSON offers much more elaborate data objects but is easily corrupted when editing
-	• Excel offers similar structure to CSV but limits us to a particular application
-	• SQL is by far the most robust but would require an additional tool for modifying the library
+* CSV is quite rudimentary but is easy to edit in text programs or in Excel
+* JSON offers much more elaborate data objects but is easily corrupted when editing
+* Excel offers similar structure to CSV but limits us to a particular application
+* SQL is by far the most robust but would require an additional tool for modifying the library
 For this reason I will use a CSV text file.
 
 It is acceptable, and indeed likely, that some fields in the library will be empty/NULL for some languages. This simply indicates the default string should be used and should not result in an error.
